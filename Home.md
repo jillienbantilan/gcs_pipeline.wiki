@@ -18,3 +18,13 @@ This Wiki explains the full architecture, ingestion flow, operational scenarios,
 * Backpressure handling using Pub/Sub
 
 * Late data & backfill scenarios
+
+```mermaid
+flowchart LR
+  DS[Datastream] --> GCS[GCS Landing Bucket]
+  GCS -->|OBJECT_FINALIZE| PUB[Pub/Sub Topic: finalize-events]
+  PUB --> SUB[Subscription]
+  SUB --> PM[Partition Mover]
+  PM --> HIVE[Hive Partitioned Bucket]
+  HIVE --> BQ[BigQuery External Table]
+```
