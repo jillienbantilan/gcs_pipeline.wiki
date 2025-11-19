@@ -53,7 +53,7 @@ flowchart LR
 
 Folder structure:
 ```php-template
-hive/<stream>/<table>/ingested_date=YYYY-MM-DD/<file>
+hive/<destination_prefix>/<schema_table>/ingested_date=YYYY-MM-DD/<file>
 ```
 
 Supports big data partitioning, backfill, and late arrivals.
@@ -63,7 +63,7 @@ Supports big data partitioning, backfill, and late arrivals.
 > Reads AVRO directly from GCS
 > Uses Hive partitioning
 > Automatically discovers new date partitions
-> Acts as your raw/bronze layer
+> Acts as raw/bronze layer
 
 # 4. End-to-End Flow Summary
 
@@ -79,13 +79,3 @@ Supports big data partitioning, backfill, and late arrivals.
 * update metadata table
 
 5. BigQuery external table automatically sees new partitions
-
-# 5. Major Design Patterns Used
-
-* Event-driven micro-ingestion (GCS → Pub/Sub → Worker)
-* Competing consumers for horizontal scaling
-* Backpressure via Pub/Sub
-* Idempotency using metadata table
-* Safe file movement (copy → verify → delete)
-* Hive-style partitioning for BigQuery efficiency
-* Late and backfill-aware partitioning
