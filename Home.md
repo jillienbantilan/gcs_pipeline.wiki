@@ -1,7 +1,7 @@
 Real-Time Ingestion Pipeline: Datastream → GCS → Pub/Sub → Cloud Run → BigQuery
 
-Welcome to the documentation for the real-time ingestion pipeline.
-This Wiki explains the full architecture, ingestion flow, operational scenarios, and component behavior that supports:
+Welcome to the documentation for the real-time ingestion pipeline proposal.
+This Wiki explains the full architecture, ingestion flow behavior that supports:
 
 * Multiple Datastreams
 
