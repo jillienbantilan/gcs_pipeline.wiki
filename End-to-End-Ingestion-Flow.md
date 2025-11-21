@@ -1,4 +1,4 @@
-This section describes the full ingestion pipeline from Datastream to BigQuery proposal.
+This section describes the full ingestion pipeline proposal from Datastream to BigQuery proposal.
 Each step is explained with diagrams and operational details.
 
 # 🔷 **1. Datastream → GCS Landing Bucket**
@@ -8,13 +8,13 @@ Datastream captures:
 * Inserts
 * Updates
 * Deletes
-* Snapshot + CDC
+(CDC logs)
 
 and writes AVRO files into a structured folder layout.
 
-Folder Format:
+Folder Format sample:
 ```php-template
-gs://stream2gcs/<stream>/<table>/<YYYYMMDDHHMM>/file.avro
+gs://stream2gcs/<destination_prefix>/<schema_table>/<YYYY>/<MM>/<DD>/<HH>/<MM>/file.avro
 ```
 
 ```mermaid 
@@ -109,7 +109,7 @@ flowchart LR
   W[Partition Mover] --> HIVE[Hive Bucket<br/>ingested_date=YYYY-MM-DD]
 ```
 
-## Need to decide the folder naming
+###  Please note that bucket naming and hive folder layout are still flexible and can be decided during implementation.
 
 # 🔷 **6. Hive Bucket → BigQuery External Table**
 
