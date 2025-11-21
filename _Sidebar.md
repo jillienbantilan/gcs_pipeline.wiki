@@ -5,5 +5,5 @@
 ## 🌐 Architecture
 - [Architecture Overview](Architecture-Overview)
 - [End-to-End Ingestion Flow](End-to-End-Ingestion-Flow)
-- [Operational Scenario] (Operational-Scenario)
+- [Operational Scenario](Operational-Scenario)
 
