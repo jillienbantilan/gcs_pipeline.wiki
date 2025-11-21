@@ -4,7 +4,7 @@ This document provides a high-level view of the real-time ingestion pipeline use
 
 The ingestion pipeline enables:
 
-* Real-time or near real-time loading of CDC data
+* Real-time loading of CDC data
 * Support for multiple Datastream sources and multiple tables
 * Reliable, scalable file processing using event-driven design
 * Automatic organization of files into ingested_date Hive partitions
@@ -60,10 +60,10 @@ Supports big data partitioning, backfill, and late arrivals.
 
 ## BigQuery External Table
 
-> Reads AVRO directly from GCS
-> Uses Hive partitioning
-> Automatically discovers new date partitions
-> Acts as raw/bronze layer
+*  Reads AVRO directly from GCS
+*  Uses Hive partitioning
+*  Automatically discovers new date partitions
+*  Acts as raw/bronze layer
 
 # 4. End-to-End Flow Summary
 
@@ -72,10 +72,10 @@ Supports big data partitioning, backfill, and late arrivals.
 3. Pub/Sub receives finalize events and queues them
 4. Worker processes each finalize event:
 
-* idempotency check
-* copy AVRO file → Hive partition
-* verify checksum
-* delete source file if safe
-* update metadata table
+> > * idempotency check
+> > * copy AVRO file → Hive partition
+> > * verify checksum
+> > * delete source file if safe
+> > * update metadata table
 
 5. BigQuery external table automatically sees new partitions
