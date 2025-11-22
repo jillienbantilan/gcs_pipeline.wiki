@@ -1,7 +1,7 @@
 This section describes the full ingestion pipeline proposal from Datastream to BigQuery proposal.
 Each step is explained with diagrams and operational details.
 
-# 🔷 **1. Datastream → GCS Landing Bucket**
+## 🔷 **1. Datastream → GCS Landing Bucket**
 
 Datastream captures:
 
@@ -22,7 +22,7 @@ flowchart LR
   DS[Datastream] --> GCS[GCS Landing Bucket<br/>Raw AVRO Files]
 ```
 
-# 🔷 **2. GCS Finalize Event → Pub/Sub Topic**
+##  🔷 **2. GCS Finalize Event → Pub/Sub Topic**
 
 Every time Datastream finishes writing a file, GCS emits:
 
@@ -45,7 +45,7 @@ flowchart LR
   GCS[GCS Landing Bucket] -->|OBJECT_FINALIZE| PUB[Pub/Sub Topic<br/>finalize-events]
 ```
 
-# 🔷 **3. Pub/Sub Topic → Subscription (Event Queue)**
+##  🔷 **3. Pub/Sub Topic → Subscription (Event Queue)**
 
 Pub/Sub acts as the buffer layer:
 
@@ -61,7 +61,7 @@ flowchart LR
   PUB[Pub/Sub Topic] --> SUB[Subscription<br/>finalize-events-sub]
 ```
 
-# 🔷 **4. Pub/Sub Subscription → Partition Mover Worker**
+##  🔷 **4. Pub/Sub Subscription → Partition Mover Worker**
 
 The worker (Cloud Run or Cloud Function Gen2):
 
@@ -88,7 +88,7 @@ flowchart LR
   W3 --> HIVE
 ```
 
-# 🔷 **5. Worker → Hive-Style Partitioned Bucket
+##  🔷 **5. Worker → Hive-Style Partitioned Bucket
 
 Files are written to:
 
@@ -111,7 +111,7 @@ flowchart LR
 
 ###  Please note that bucket naming and hive folder layout are still flexible and can be decided during implementation.
 
-# 🔷 **6. Hive Bucket → BigQuery External Table**
+##  🔷 **6. Hive Bucket → BigQuery External Table**
 
 BigQuery reads directly from GCS using:
 
