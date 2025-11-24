@@ -1,4 +1,4 @@
-This document provides a high-level view of the real-time ingestion pipeline used to process Datastream CDC files from GCS into BigQuery using event-driven architecture, Pub/Sub backpressure, and Hive-style partitioned storage.
+This document provides a high-level view of the real-time ingestion pipeline to process Datastream CDC files from GCS into BigQuery using event-driven architecture, Pub/Sub backpressure, and Hive-style partitioned storage.
 
 # 1. Purpose of the System
 
@@ -6,7 +6,6 @@ The ingestion pipeline enables:
 
 * Real-time loading of CDC data
 * Support for multiple Datastream sources and multiple tables
-* Reliable, scalable file processing using event-driven design
 * Automatic organization of files into ingested_date Hive partitions
 * Query-ready data via BigQuery external table
 * Proper handling of late data and backfill
@@ -29,7 +28,6 @@ flowchart LR
 
 > Captures inserts, updates, deletes from source DB
 > Outputs AVRO files into GCS using a deterministic folder structure
-> Handles snapshot + CDC phases
 
 ## GCS Landing Bucket
 
@@ -63,7 +61,6 @@ Supports big data partitioning, backfill, and late arrivals.
 *  Reads AVRO directly from GCS
 *  Uses Hive partitioning
 *  Automatically discovers new date partitions
-*  Acts as raw/bronze layer
 
 # 4. End-to-End Flow Summary
 
