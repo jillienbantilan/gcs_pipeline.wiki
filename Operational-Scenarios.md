@@ -284,7 +284,6 @@ This guarantees:
 * External table immediately reflects new partitions
 * No manual reconciliation needed
 
-This behavior is essential for CDC systems where out-of-order data is common.
 
 ## ✔ 4. Native BigQuery Table Ingestion (Option B.1 vs B.2)
 
