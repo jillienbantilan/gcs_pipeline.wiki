@@ -36,16 +36,16 @@ flowchart LR
 
 ## Pub/Sub
 
-> Event queue that buffers incoming file finalize events
-> Provides backpressure, retries, and at-least-once delivery
-> Enables competing-consumer scaling
+* > Event queue that buffers incoming file finalize events
+* > Provides backpressure, retries, and at-least-once delivery
+* > Enables competing-consumer scaling
 
 ## Partition Mover Worker (Cloud Run or Cloud Functions Gen2)
 
-> Processes events from Pub/Sub
-> Ensures idempotent file handling
-> Performs file copy → checksum verify → delete
-> Organizes files into Hive-style partitions
+* > Processes events from Pub/Sub
+* > Ensures idempotent file handling
+* > Performs file copy → checksum verify → delete
+* > Organizes files into Hive-style partitions
 
 ## Hive Partitioned Bucket
 
