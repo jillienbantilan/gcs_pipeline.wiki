@@ -1,7 +1,5 @@
 # Operational Scenarios
 
-The ingestion pipeline should be designed not only for the normal flow but also to handle the operational scenarios that must be addressed in a Datastream → GCS → BigQuery architecture.
-
 ###  🟥 Scenario 1 — Too Many Finalise Events at Once
 ✔ Challenge
 
@@ -118,8 +116,6 @@ We must ensure each file is safely transferred to the final Hive partition folde
 * missing files
 * incomplete transfers
 * overwriting newer data
-
-This requires careful handling under retries, failures, and duplicates.
 
 ### 🔷 How the Pipeline Handles It
 
